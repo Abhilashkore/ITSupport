@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Cost Optimization — Executive Dashboard</title>
+    <meta name="description" content="Enterprise analytics dashboard for IT support cost optimization, escalation analysis, and resource allocation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="8" fill="url(#g1)"/>
+                        <path d="M8 14L12 18L20 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="g1" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span class="brand-text">CostOps<span class="brand-ai">AI</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview" id="nav-overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="cost" id="nav-cost">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                    <span>Cost Analysis</span>
+                </a>
+                <a href="#" class="nav-item" data-section="escalation" id="nav-escalation">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <span>Escalation</span>
+                </a>
+                <a href="#" class="nav-item" data-section="resolution" id="nav-resolution">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Resolution</span>
+                </a>
+                <a href="#" class="nav-item" data-section="clients" id="nav-clients">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    <span>Clients</span>
+                </a>
+                <a href="#" class="nav-item" data-section="simulator" id="nav-simulator">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>What-If</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="live-badge">
+                    <span class="pulse"></span>
+                    <span>Live Data</span>
+                </div>
+                <span class="update-time" id="updateTime">Updated just now</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">Executive Overview</h1>
+                    <p class="page-subtitle" id="pageSubtitle">IT Support Cost Optimization — Real-time Analytics</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-range" id="dateRange">
+                        <button class="range-btn active" data-range="7d">7D</button>
+                        <button class="range-btn" data-range="30d">30D</button>
+                        <button class="range-btn" data-range="90d">90D</button>
+                        <button class="range-btn" data-range="ytd">YTD</button>
+                    </div>
+                    <button class="alert-btn" id="alertBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span class="alert-count">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div class="content" id="content">
+                <!-- OVERVIEW SECTION -->
+                <section class="section active" id="section-overview">
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card" id="kpi-cost">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Total Support Cost (MTD)</span>
+                                <span class="kpi-badge good">-6.2% vs budget</span>
+                            </div>
+                            <div class="kpi-value">$3.82M</div>
+                            <div class="kpi-sparkline"><canvas id="sparkCost"></canvas></div>
+                            <div class="kpi-footer">Target: $4.07M | Projected: $3.91M</div>
+                        </div>
+                        <div class="kpi-card" id="kpi-resolution">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Avg Resolution Time</span>
+                                <span class="kpi-badge good">↓ 18min</span>
+                            </div>
+                            <div class="kpi-value">4.2 hrs</div>
+                            <div class="kpi-sparkline"><canvas id="sparkResolution"></canvas></div>
+                            <div class="kpi-footer">SLA Target: 5 hrs | Compliance: 87%</div>
+                        </div>
+                        <div class="kpi-card" id="kpi-csat">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Customer Satisfaction</span>
+                                <span class="kpi-badge good">+0.13</span>
+                            </div>
+                            <div class="kpi-value">3.94</div>
+                            <div class="kpi-sparkline"><canvas id="sparkCsat"></canvas></div>
+                            <div class="kpi-footer">Target: 4.2 | Enterprise: 4.1 | SMB: 3.7</div>
+                        </div>
+                        <div class="kpi-card" id="kpi-escalation">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Escalation Rate</span>
+                                <span class="kpi-badge good">↓ 3.1pp</span>
+                            </div>
+                            <div class="kpi-value">14.2%</div>
+                            <div class="kpi-sparkline"><canvas id="sparkEscalation"></canvas></div>
+                            <div class="kpi-footer">Unnecessary: 32% | Savings Opportunity: $2.1M</div>
+                        </div>
+                        <div class="kpi-card" id="kpi-utilization">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Engineer Utilization</span>
+                                <span class="kpi-badge warning">-8pp vs target</span>
+                            </div>
+                            <div class="kpi-value">73%</div>
+                            <div class="kpi-sparkline"><canvas id="sparkUtil"></canvas></div>
+                            <div class="kpi-footer">Day: 89% | Night: 52% | Rebalancing needed</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="chart-grid-2">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Monthly Cost Trend by Category</h3>
+                                <span class="chart-insight">Hardware costs ↑14% — investigate dispatch frequency</span>
+                            </div>
+                            <canvas id="costTrendChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Top Optimization Opportunities</h3>
+                                <span class="chart-insight">$11.2M total savings identified</span>
+                            </div>
+                            <div class="opportunities-list" id="opportunitiesList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Executive Summary Card -->
+                    <div class="exec-summary-card">
+                        <div class="exec-icon">📊</div>
+                        <div class="exec-content">
+                            <h3>Executive Summary</h3>
+                            <p>IT support costs are trending 6% under budget at $3.82M MTD, primarily driven by a 3.1pp reduction in escalation rate following smart routing deployment. However, <strong>Medium-priority tickets miss SLA 41% of the time</strong> — a queue management issue, not a complexity issue. Top action: automate password resets (127K tickets/yr, $2.3M savings). Combined with escalation prevention and shift rebalancing, we project <strong>$11.2M annual savings (23.3%)</strong> while lifting CSAT from 3.94 → 4.3.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COST ANALYSIS SECTION -->
+                <section class="section" id="section-cost">
+                    <div class="chart-grid-2">
+                        <div class="chart-card full-height">
+                            <div class="chart-header">
+                                <h3>Cost by Issue Category</h3>
+                                <span class="chart-insight">Hardware: 31% of cost but only 18% of volume</span>
+                            </div>
+                            <canvas id="costByCategoryChart"></canvas>
+                        </div>
+                        <div class="chart-card full-height">
+                            <div class="chart-header">
+                                <h3>Cost per Ticket by Priority</h3>
+                                <span class="chart-insight">High-priority avg $127/ticket — 3× medium</span>
+                            </div>
+                            <canvas id="costPerTicketChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Cost Efficiency Ratio by Category</h3>
+                            <span class="chart-insight">Ratio >1.0 = over budget vs. category median</span>
+                        </div>
+                        <canvas id="costEfficiencyChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- ESCALATION SECTION -->
+                <section class="section" id="section-escalation">
+                    <div class="kpi-grid small">
+                        <div class="kpi-card mini">
+                            <span class="kpi-label">Total Escalations (MTD)</span>
+                            <div class="kpi-value">23,400</div>
+                            <span class="kpi-badge good">↓ 12%</span>
+                        </div>
+                        <div class="kpi-card mini">
+                            <span class="kpi-label">Unnecessary Escalations</span>
+                            <div class="kpi-value">7,488</div>
+                            <span class="kpi-badge danger">32% avoidable</span>
+                        </div>
+                        <div class="kpi-card mini">
+                            <span class="kpi-label">Wasted Cost</span>
+                            <div class="kpi-value">$380K</div>
+                            <span class="kpi-badge danger">monthly</span>
+                        </div>
+                    </div>
+                    <div class="chart-grid-2">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Escalation Flow: L1 → L2 → L3</h3>
+                                <span class="chart-insight">28% of networking escalations solvable at L1</span>
+                            </div>
+                            <div class="escalation-flow" id="escalationFlow">
+                                <div class="flow-stage">
+                                    <div class="flow-label">L1 Intake</div>
+                                    <div class="flow-bar" style="width:100%;background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+                                        <span>165,000</span>
+                                    </div>
+                                </div>
+                                <div class="flow-arrow">
+                                    <span class="flow-pct">14.2%</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                                </div>
+                                <div class="flow-stage">
+                                    <div class="flow-label">L2 Escalated</div>
+                                    <div class="flow-bar" style="width:60%;background:linear-gradient(135deg,#f59e0b,#ef4444)">
+                                        <span>23,400</span>
+                                    </div>
+                                    <div class="flow-sub">
+                                        <span class="unnecessary">7,488 unnecessary (32%)</span>
+                                    </div>
+                                </div>
+                                <div class="flow-arrow">
+                                    <span class="flow-pct">6.8%</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                                </div>
+                                <div class="flow-stage">
+                                    <div class="flow-label">L3 Specialist</div>
+                                    <div class="flow-bar" style="width:25%;background:linear-gradient(135deg,#ef4444,#dc2626)">
+                                        <span>1,591</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Escalation Rate by Category</h3>
+                                <span class="chart-insight">Access Provisioning: highest avoidable rate</span>
+                            </div>
+                            <canvas id="escalationByCatChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RESOLUTION SECTION -->
+                <section class="section" id="section-resolution">
+                    <div class="chart-grid-2">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Resolution Time Heatmap</h3>
+                                <span class="chart-insight">Medium-priority Software Install misses SLA 41%</span>
+                            </div>
+                            <div class="heatmap" id="resolutionHeatmap"></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>SLA Compliance Trend</h3>
+                                <span class="chart-insight">Overall trending up, but Medium priority lagging</span>
+                            </div>
+                            <canvas id="slaComplianceChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Before/After Comparison -->
+                    <div class="chart-card comparison-card">
+                        <div class="chart-header">
+                            <h3>Before vs After: Smart Routing (Deployed Mar 15)</h3>
+                            <span class="chart-insight">Statistically significant improvement across all metrics (p < 0.01)</span>
+                        </div>
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <span class="comp-label">Avg Resolution</span>
+                                <div class="comp-values">
+                                    <span class="comp-before">4.8 hrs</span>
+                                    <span class="comp-arrow">→</span>
+                                    <span class="comp-after">3.9 hrs</span>
+                                </div>
+                                <span class="comp-delta good">-18.8%</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="comp-label">Escalation Rate</span>
+                                <div class="comp-values">
+                                    <span class="comp-before">17.3%</span>
+                                    <span class="comp-arrow">→</span>
+                                    <span class="comp-after">14.2%</span>
+                                </div>
+                                <span class="comp-delta good">-3.1pp</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="comp-label">CSAT</span>
+                                <div class="comp-values">
+                                    <span class="comp-before">3.81</span>
+                                    <span class="comp-arrow">→</span>
+                                    <span class="comp-after">3.94</span>
+                                </div>
+                                <span class="comp-delta good">+0.13</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="comp-label">Cost/Ticket</span>
+                                <div class="comp-values">
+                                    <span class="comp-before">$47.20</span>
+                                    <span class="comp-arrow">→</span>
+                                    <span class="comp-after">$41.80</span>
+                                </div>
+                                <span class="comp-delta good">-11.4%</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="comp-label">Utilization</span>
+                                <div class="comp-values">
+                                    <span class="comp-before">81%</span>
+                                    <span class="comp-arrow">→</span>
+                                    <span class="comp-after">76%</span>
+                                </div>
+                                <span class="comp-delta warning">-5pp ⚠️</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CLIENT SEGMENTATION SECTION -->
+                <section class="section" id="section-clients">
+                    <div class="chart-grid-2">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Client Segment Analysis</h3>
+                                <span class="chart-insight">Enterprise: 22% volume, 44% cost, 68% revenue</span>
+                            </div>
+                            <canvas id="clientSegmentChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>CSAT by Client Tier</h3>
+                                <span class="chart-insight">SMB satisfaction significantly below target</span>
+                            </div>
+                            <canvas id="csatByTierChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Client Investment vs Revenue Contribution</h3>
+                            <span class="chart-insight">SMB over-invested relative to revenue; Enterprise investment justified</span>
+                        </div>
+                        <div class="client-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Segment</th>
+                                        <th>Ticket Volume</th>
+                                        <th>% of Cost</th>
+                                        <th>% of Revenue</th>
+                                        <th>Avg Cost/Ticket</th>
+                                        <th>CSAT</th>
+                                        <th>Escalation Rate</th>
+                                        <th>Assessment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tier-badge enterprise">Enterprise</span></td>
+                                        <td>440K</td>
+                                        <td>44%</td>
+                                        <td>68%</td>
+                                        <td>$68</td>
+                                        <td>4.1</td>
+                                        <td>21%</td>
+                                        <td><span class="assessment justified">Justified</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tier-badge medium">Medium</span></td>
+                                        <td>780K</td>
+                                        <td>34%</td>
+                                        <td>24%</td>
+                                        <td>$42</td>
+                                        <td>3.9</td>
+                                        <td>13%</td>
+                                        <td><span class="assessment watch">Watch</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tier-badge small">Small</span></td>
+                                        <td>780K</td>
+                                        <td>22%</td>
+                                        <td>8%</td>
+                                        <td>$27</td>
+                                        <td>3.7</td>
+                                        <td>9%</td>
+                                        <td><span class="assessment overinvest">Over-invested</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WHAT-IF SIMULATOR -->
+                <section class="section" id="section-simulator">
+                    <div class="simulator-intro">
+                        <h2>Scenario Simulator</h2>
+                        <p>Adjust parameters to project the financial and operational impact of proposed changes.</p>
+                    </div>
+                    <div class="simulator-grid">
+                        <div class="sim-controls">
+                            <div class="sim-control">
+                                <label>Automate Password Resets</label>
+                                <div class="slider-row">
+                                    <input type="range" id="simAutomate" min="0" max="100" value="0" class="sim-slider">
+                                    <span class="sim-value" id="simAutomateVal">0%</span>
+                                </div>
+                                <p class="sim-desc">127K tickets/yr eligible for automation</p>
+                            </div>
+                            <div class="sim-control">
+                                <label>Add L2 Engineers</label>
+                                <div class="slider-row">
+                                    <input type="range" id="simEngineers" min="0" max="20" value="0" class="sim-slider">
+                                    <span class="sim-value" id="simEngineersVal">0</span>
+                                </div>
+                                <p class="sim-desc">Current L2 headcount: 45 engineers</p>
+                            </div>
+                            <div class="sim-control">
+                                <label>Reduce Escalation Rate</label>
+                                <div class="slider-row">
+                                    <input type="range" id="simEscalation" min="0" max="50" value="0" class="sim-slider">
+                                    <span class="sim-value" id="simEscalationVal">0%</span>
+                                </div>
+                                <p class="sim-desc">Current rate: 14.2% of tickets escalated</p>
+                            </div>
+                            <div class="sim-control">
+                                <label>Enterprise Fast-Track</label>
+                                <div class="slider-row">
+                                    <input type="range" id="simFastTrack" min="0" max="100" value="0" class="sim-slider">
+                                    <span class="sim-value" id="simFastTrackVal">0%</span>
+                                </div>
+                                <p class="sim-desc">% of Enterprise tickets routed to priority queue</p>
+                            </div>
+                        </div>
+                        <div class="sim-results">
+                            <h3>Projected Impact</h3>
+                            <div class="sim-result-cards">
+                                <div class="sim-result-card">
+                                    <span class="sim-result-label">Annual Cost Savings</span>
+                                    <span class="sim-result-value" id="simSavings">$0</span>
+                                </div>
+                                <div class="sim-result-card">
+                                    <span class="sim-result-label">Resolution Time Change</span>
+                                    <span class="sim-result-value" id="simResTime">0 hrs</span>
+                                </div>
+                                <div class="sim-result-card">
+                                    <span class="sim-result-label">CSAT Impact</span>
+                                    <span class="sim-result-value" id="simCSAT">+0.00</span>
+                                </div>
+                                <div class="sim-result-card">
+                                    <span class="sim-result-label">Utilization Change</span>
+                                    <span class="sim-result-value" id="simUtil">0%</span>
+                                </div>
+                            </div>
+                            <div class="sim-chart-container">
+                                <canvas id="simImpactChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert Panel -->
+    <div class="alert-panel" id="alertPanel">
+        <div class="alert-panel-header">
+            <h3>Active Alerts</h3>
+            <button class="alert-close" id="alertClose">×</button>
+        </div>
+        <div class="alert-list">
+            <div class="alert-item p1">
+                <span class="alert-severity">P1</span>
+                <div class="alert-content">
+                    <strong>CSAT Drop — SMB Segment</strong>
+                    <p>Rolling 24hr CSAT dropped to 3.48 (below 3.5 threshold). Driven by 'Software Installation' category.</p>
+                    <span class="alert-time">12 min ago</span>
+                </div>
+            </div>
+            <div class="alert-item p2">
+                <span class="alert-severity">P2</span>
+                <div class="alert-content">
+                    <strong>Cost Spike — Hardware Category</strong>
+                    <p>Hourly cost 2.3σ above 7-day mean. 14 on-site dispatches in last 2 hours vs. avg of 4.</p>
+                    <span class="alert-time">43 min ago</span>
+                </div>
+            </div>
+            <div class="alert-item p3">
+                <span class="alert-severity">P3</span>
+                <div class="alert-content">
+                    <strong>Escalation Surge — Networking</strong>
+                    <p>Category escalation rate hit 29% in 1-hour window (threshold: 25%). Possible outage correlation.</p>
+                    <span class="alert-time">1 hr ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
